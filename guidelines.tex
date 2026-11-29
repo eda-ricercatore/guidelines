@@ -804,6 +804,26 @@ For the {\tt Howpublished} {\sc Bib}\TeX\ field, the suggested template informat
 \item Available online from {\it main Web page: ABC section: XYZ subsection} in Italian and Spanish at: $\backslash$url\{\}; self-published; MONTH DAY, YEAR was the last accessed date.
 \end{itemize}
 
+
+Regarding the {\tt Howpublished} {\sc Bib}\TeX\ field, the term ``Web page'' should only be used if and when it is in the title of the Web page, when providing information indicating that the publisher and host of the Web page are different, and when referring to publications for either of the following categories: \vspace{-0.3cm}
+\begin{enumerate} \itemsep -4pt
+\item Web pages of courses/classes taught at a university or other higher education institution. Append ``course Web page'' at the end of the course number and course title. 
+\item Web pages of people. Append ``'s Web page'' to the person's name.
+\item Web pages of organizations/communities. Append ``'s Web page'' to the name of the organization/communities.
+\item Web pages of books. Append ``book Web page'' to the end of the book title.
+\end{enumerate}
+
+The following {\it UNIX/Linux} command to find other uses of the  term ``Web page'' is: {\tt cat -n [{\it BibTeX-filename}] | grep ``$\backslash$tHowpublished = {Available online'' | grep ``Web page'' | grep -v ``'s Web page'' | grep -v ``Web page of '' | grep -v ``book Web page'' | grep -v ``course Web page''}}. \\
+
+
+
+
+
+
+
+
+
+
 When the date is not known so that it can be provided in the ``MONTH DAY, YEAR'' format, use the following phrase instead of ``MONTH DAY, YEAR was the last accessed date''. \vspace{-0.3cm}
 \begin{itemize} \itemsep -4pt
 \item the last accessed date is unknown
