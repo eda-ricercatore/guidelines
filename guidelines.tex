@@ -813,6 +813,10 @@ Regarding the {\tt Howpublished} {\sc Bib}\TeX\ field, the term ``Web page'' sho
 \item Web pages of books. Append ``book Web page'' to the end of the book title.
 \end{enumerate}
 
+That is, the term ``Web page'' should not be added to the {\tt Title} {\sc Bib}\TeX\ field or the {\tt Howpublished} {\sc Bib}\TeX\ field. The term ``Web page'' can be added to the {\tt Annote} {\sc Bib}\TeX\ field, since it is not used to generate information about the publication represented by the {\sc Bib}\TeX\ entry. \\
+
+
+
 The following {\it UNIX/Linux} command to find other uses of the  term ``Web page'' is: {\tt cat -n [{\it BibTeX-filename}] | grep ``$\backslash$tHowpublished = {Available online'' | grep ``Web page'' | grep -v ``'s Web page'' | grep -v ``Web page of '' | grep -v ``book Web page'' | grep -v ``course Web page''}}. \\
 
 
