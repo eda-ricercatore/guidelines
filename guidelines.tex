@@ -807,22 +807,26 @@ For the {\tt Howpublished} {\sc Bib}\TeX\ field, the suggested template informat
 
 Regarding the {\tt Howpublished} {\sc Bib}\TeX\ field, the term ``Web page'' should only be used if and when it is in the title of the Web page, when providing information indicating that the publisher and host of the Web page are different, and when referring to publications for either of the following categories: \vspace{-0.3cm}
 \begin{enumerate} \itemsep -4pt
-\item Web pages of courses/classes taught at a university or other higher education institution. Append ``course Web page'' at the end of the course number and course title. 
+%	cat -n ../references.bib | grep "\tHowpublished = {Available online from {\\\it " | grep "course Web page"
+\item Web pages of courses/classes taught at a university or other higher education institution. Append ``course Web page'' at the end of the course number and course title, followed by the following information (if available) in parentheses (or round brackets): course instructor(s), section number, semester/quarter/trimester, and year. E.g., EE 681 Logic Synthesis (by Prof. Massoud Pedram, Spring 2026).
 \item Web pages of people. Append ``'s Web page'' to the person's name.
 %\item Web pages of organizations/communities. Append ``'s Web page'' to the name of the organization/communities.
 \item Web pages of books. Append ``book Web page'' to the end of the book title.
 \end{enumerate}
 
-That is, the term ``Web page'' should not be added to the {\tt Title} {\sc Bib}\TeX\ field or the {\tt Howpublished} {\sc Bib}\TeX\ field. The term ``Web page'' can be added to the {\tt Annote} {\sc Bib}\TeX\ field, since it is not used to generate information about the publication represented by the {\sc Bib}\TeX\ entry. \\
-
-
-
-The following {\it UNIX/Linux} command to find other uses of the  term ``Web page'' is: {\tt cat -n [{\it BibTeX-filename}] | grep ``$\backslash$tHowpublished = {Available online'' | grep ``Web page'' | grep -v ``'s Web page'' | grep -v ``Web page of '' | grep -v ``book Web page'' | grep -v ``course Web page''}}. \\
+That is, the term ``Web page'' should not be added to the {\tt Title} {\sc Bib}\TeX\ field. It can be added to the {\tt Howpublished} {\sc Bib}\TeX\ field only for the aforementioned conditions. The term, ``Web page of\ '', should not be used. The term ``Web page'' can be added to the {\tt Annote} {\sc Bib}\TeX\ field, since it is not used to generate information about the publication represented by the {\sc Bib}\TeX\ entry. \\
 
 
 
 
+%	cat -n ../references.bib | grep "\tHowpublished = {Available online" | grep "Web page" | grep -v "'s Web page" | grep -v "Web page of " | grep -v "book Web page" | grep -v "course Web page"
+The following {\it UNIX/Linux} commands to find other uses of the term ``Web page'' are: {\tt cat -n [{\it BibTeX-filename}] | grep ``$\backslash$tHowpublished = {Available online'' | grep ``Web page'' | grep -v ``'s Web page'' | grep -v ``Web page of '' | grep -v ``book Web page'' | grep -v ``course Web page''}}. \\
 
+Here, just like usage of other {\it UNIX/Linux} commands, the [{\it BibTeX-filename}] can be replaced by the absolute or relative path to the file. \\
+
+%	cat -n ../references.bib | grep "\tHowpublished = {Available online from {\\\it " | grep "course Web page"
+Similarly, the following {\it UNIX/Linux} commands to find uses of the term ``course Web page'' are: {\tt cat -n [{\it BibTeX-filename}] | grep ``$\backslash$tHowpublished = {Available online from {$\backslash\backslash\backslash$it'' | grep ``course Web page''}}}. \\
+%cat -n ../references.bib | grep "\tHowpublished = {Available online from {\\\it " | grep "course Web page"
 
 
 
@@ -857,7 +861,7 @@ Use {\tt crossref} for {\sc Bib}\TeX\ entries using the {\sc Bib}\TeX\ entry typ
 
 
 
-When copying (and pasting) text from a document or a Web page, non-ASCII hidden characters may be accidentally copied from the source (document or Web page) to the {\sc Bib}\TeX\ database. Consequently, this can cause command-line utilities for UNIX-like operating systems, such as {\tt grep}, to fail to recognize the {\sc Bib}\TeX\ database as a text file. While some text editors or integrated development environments (IDEs) have features that highlight or indicate such non-ASCII hidden characters, they are not effective for finding/detecting these characters in large text files ({\sc Bib}\TeX\ databases in this case) without knowing what these characters are. If these characters are known, the search feature of these text editors or IDEs can find and delete these non-ASCII hidden characters. \\
+When copying (and pasting) text from a document or a Web page, non-ASCII hidden characters may be accidentally copied from the source (document or Web page) to the {\sc Bib}\TeX\ database. Consequently, this can cause command-line utilities for {\it UNIX}-like operating systems, such as {\tt grep}, to fail to recognize the {\sc Bib}\TeX\ database as a text file. While some text editors or integrated development environments (IDEs) have features that highlight or indicate such non-ASCII hidden characters, they are not effective for finding/detecting these characters in large text files ({\sc Bib}\TeX\ databases in this case) without knowing what these characters are. If these characters are known, the search feature of these text editors or IDEs can find and delete these non-ASCII hidden characters. \\
 
 Some alternatives are to use the \LaTeX\ {\tt $\backslash$nocite\{$\ast$\}} command, or develop and use a script to concatenate all the {\sc Bib}\TeX\ keys (of a {\sc Bib}\TeX\ database) in a {\tt $\backslash$cite\{\}} \LaTeX\ command. These options would enable the automatic generation of a list of the references in a particular {\sc Bib}\TeX\ style of your choice. This results in the \LaTeX\ and {\sc Bib}\TeX\ interpreters parsing and processing your \LaTeX\ and {\sc Bib}\TeX\ sources. If non-ASCII hidden characters exist in your \LaTeX\ and {\sc Bib}\TeX\ source files, this process should abruptly pause your \LaTeX\ and {\sc Bib}\TeX\ interpretation processes to warn you of the syntax errors due to these characters. \\
 
